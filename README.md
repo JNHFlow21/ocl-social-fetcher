@@ -145,6 +145,32 @@ ocl-social-fetcher/
 - [ ] 批量抓取支持
 - [ ] 数据导出格式（Markdown、CSV）
 
+## 🧪 测试
+
+```bash
+# 运行所有测试
+python3 test_douyin_transcript.py
+
+# 运行特定测试类
+python3 test_douyin_transcript.py TestDouyinTranscript
+
+# 详细输出
+python3 test_douyin_transcript.py -v
+```
+
+## 📋 待办事项 (TODO)
+
+### 高优先级
+- [ ] **抖音视频文字稿提取** - 实现完整流程：下载视频 → 提取音频 → ASR 转录文字
+  - 当前问题：抖音视频字幕多为内嵌式，无法直接 DOM 提取
+  - 解决方案：使用 yt-dlp 下载 + Whisper API 转录
+
+### 中优先级  
+- [ ] Twitter/X 视频文字稿提取
+- [ ] 小红书视频文字稿提取
+- [ ] 批量抓取支持
+- [ ] 数据导出格式（Markdown、CSV）
+
 ## 📝 输出格式
 
 抓取结果以 JSON 格式保存：
