@@ -3,7 +3,7 @@
 > 一键抓取社交媒体内容 - Twitter/X、小红书、抖音全自动采集工具
 
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-blue)](https://openclaw.ai)
-[![Cloud Code](https://img.shields.io/badge/Cloud%20Code-Compatible-green)](https://cloudcode.ai)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Compatible-green)](https://www.anthropic.com/claude)
 [![Gemini](https://img.shields.io/badge/Gemini-Compatible-orange)](https://gemini.google.com)
 [![Codex](https://img.shields.io/badge/Codex-Compatible-purple)](https://codex.openai.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 - 🔐 **智能登录管理** - Cookie 持久化存储，告别重复登录
 - 🌐 **多平台支持** - Twitter/X、小红书(Xiaohongshu)、抖音(Douyin) 统一接口
-- 🤖 **AI 友好** - 完美兼容 OpenClaw、Cloud Code、Gemini、Codex 等 AI 平台
+- 🤖 **AI 友好** - 完美兼容 OpenClaw、Claude Code、Gemini、Codex 等 AI 平台
 - 📊 **结构化数据** - 自动提取标题、正文、作者、互动数据
 - 🖼️ **自动截图** - 保留页面证据，支持全页截图
 - ⚡ **批量操作** - 支持多平台批量登录，提升效率
@@ -121,7 +121,7 @@ ocl-social-fetcher/
 | 平台 | 状态 | 说明 |
 |------|------|------|
 | **OpenClaw** | ✅ 完全兼容 | 原生 Skill 支持 |
-| **Cloud Code** | ✅ 完全兼容 | 可直接调用脚本 |
+| **Claude Code** | ✅ 完全兼容 | Anthropic 官方 CLI 工具 |
 | **Gemini** | ✅ 完全兼容 | 支持作为工具使用 |
 | **Codex** | ✅ 完全兼容 | CLI 集成友好 |
 
