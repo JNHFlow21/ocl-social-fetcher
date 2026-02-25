@@ -1,28 +1,59 @@
-# Social Fetcher
+# 🚀 Social Fetcher
 
-统一抓取社交媒体内容（Twitter/X、小红书、抖音）。使用 Playwright + 持久化浏览器上下文，支持登录状态保存，一次登录后重复抓取。
+> 一键抓取社交媒体内容 - Twitter/X、小红书、抖音全自动采集工具
 
-## 特点
+[![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-blue)](https://openclaw.ai)
+[![Cloud Code](https://img.shields.io/badge/Cloud%20Code-Compatible-green)](https://cloudcode.ai)
+[![Gemini](https://img.shields.io/badge/Gemini-Compatible-orange)](https://gemini.google.com)
+[![Codex](https://img.shields.io/badge/Codex-Compatible-purple)](https://codex.openai.com)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-- ✅ **多平台支持**: Twitter/X、小红书、抖音
-- ✅ **登录状态持久化**: 一次登录，永久使用
-- ✅ **智能内容提取**: 自动提取正文、作者、截图
-- ✅ **统一存储**: 所有数据按平台分类存储
+**Social Fetcher** 是一个强大的社交媒体内容抓取工具，支持 Twitter/X、小红书、抖音三大平台。基于 Playwright 构建，采用持久化浏览器上下文技术，实现一次登录、永久使用的无缝体验。
 
-## 安装
+## ✨ 核心特性
+
+- 🔐 **智能登录管理** - Cookie 持久化存储，告别重复登录
+- 🌐 **多平台支持** - Twitter/X、小红书(Xiaohongshu)、抖音(Douyin) 统一接口
+- 🤖 **AI 友好** - 完美兼容 OpenClaw、Cloud Code、Gemini、Codex 等 AI 平台
+- 📊 **结构化数据** - 自动提取标题、正文、作者、互动数据
+- 🖼️ **自动截图** - 保留页面证据，支持全页截图
+- ⚡ **批量操作** - 支持多平台批量登录，提升效率
+
+## 🎯 适用场景
+
+- 📱 社交媒体内容归档与分析
+- 📈 竞品监测与数据收集
+- 🔍 舆情监控与信息追踪
+- 🤖 AI 训练数据采集
+- 📚 个人知识库构建
+
+## 📦 安装
+
+### 环境要求
+- Node.js 18+
+- Playwright
+- Chromium 浏览器
+
+### 快速开始
 
 ```bash
 # 克隆仓库
-git clone https://github.com/jerrys/ocl-social-fetcher.git
+git clone https://github.com/JNHFlow21/ocl-social-fetcher.git
+cd ocl-social-fetcher
 
-# 安装依赖
+# 安装 Playwright
 npm install -g playwright
 npx playwright install chromium
+
+# 赋予执行权限
+chmod +x social-fetcher.sh
 ```
 
-## 使用方法
+## 🚀 使用方法
 
-### 1. 首次使用 - 登录各平台
+### 1️⃣ 登录平台
+
+首次使用需要登录各平台（只需一次）：
 
 ```bash
 # 单个平台登录
@@ -32,60 +63,111 @@ npx playwright install chromium
 ./social-fetcher.sh login xiaohongshu douyin twitter
 ```
 
-浏览器会弹出，**手动登录**各平台后，按 Enter 键保存状态。
+浏览器会自动弹出，完成登录后按 **Enter** 键保存状态。
 
-### 2. 抓取内容
+### 2️⃣ 抓取内容
 
 ```bash
 # 抓取小红书笔记
-./social-fetcher.sh fetch xiaohongshu https://www.xiaohongshu.com/explore/xxxxx
+./social-fetcher.sh fetch xiaohongshu "https://www.xiaohongshu.com/explore/xxxxx"
 
 # 抓取抖音视频
-./social-fetcher.sh fetch douyin https://v.douyin.com/xxxxx
+./social-fetcher.sh fetch douyin "https://v.douyin.com/xxxxx"
 
 # 抓取 Twitter/X 推文
-./social-fetcher.sh fetch twitter https://x.com/user/status/xxxxx
+./social-fetcher.sh fetch twitter "https://x.com/user/status/xxxxx"
 ```
 
-### 3. 检查登录状态
+### 3️⃣ 检查状态
 
 ```bash
-# 检查单个平台
+# 检查单个平台登录状态
 ./social-fetcher.sh status xiaohongshu
 
 # 检查所有平台
 ./social-fetcher.sh status all
 ```
 
-## 数据存储
+## 🏗️ 项目结构
+
+```
+ocl-social-fetcher/
+├── social-fetcher.sh          # 主命令入口
+├── social-fetcher-core.js     # 核心抓取逻辑
+├── douyin-extract.js          # 抖音专用提取器
+├── SKILL.md                   # OpenClaw Skill 定义
+├── README.md                  # 本文档
+└── .gitignore                 # Git 忽略规则
+```
+
+## 💾 数据存储
 
 ```
 ~/.openclaw/data/social-fetcher/
-├── profiles/           # 登录状态
+├── profiles/                  # 登录状态（Cookie）
 │   ├── twitter/
 │   ├── xiaohongshu/
 │   └── douyin/
-└── downloads/          # 抓取内容
-    ├── twitter/
+└── downloads/                 # 抓取内容
+    ├── twitter/              # JSON 数据
     ├── xiaohongshu/
     └── douyin/
 ```
 
-## 文件说明
+## 🤖 AI 平台兼容性
 
-| 文件 | 说明 |
-|------|------|
-| `social-fetcher.sh` | 主脚本，命令行入口 |
-| `social-fetcher-core.js` | 核心逻辑，支持登录和抓取 |
-| `douyin-extract.js` | 抖音专用文案提取器 |
-| `SKILL.md` | OpenClaw Skill 文档 |
+本工具专为 AI 工作流设计，完美支持以下平台：
 
-## 依赖
+| 平台 | 状态 | 说明 |
+|------|------|------|
+| **OpenClaw** | ✅ 完全兼容 | 原生 Skill 支持 |
+| **Cloud Code** | ✅ 完全兼容 | 可直接调用脚本 |
+| **Gemini** | ✅ 完全兼容 | 支持作为工具使用 |
+| **Codex** | ✅ 完全兼容 | CLI 集成友好 |
 
-- Node.js 18+
-- Playwright
-- Chromium
+## 🛠️ 技术栈
 
-## License
+- **Playwright** - 浏览器自动化
+- **Node.js** - 运行时环境
+- **Chromium** - 浏览器引擎
+- **Bash** - 命令行封装
 
-MIT
+## 📝 输出格式
+
+抓取结果以 JSON 格式保存：
+
+```json
+{
+  "platform": "xiaohongshu",
+  "url": "https://www.xiaohongshu.com/explore/...",
+  "timestamp": "2026-02-25T17:26:45.574Z",
+  "title": "笔记标题",
+  "text": "正文内容",
+  "author": "作者名",
+  "metadata": {
+    "likes": 29000,
+    "comments": 1005
+  }
+}
+```
+
+## ⚠️ 注意事项
+
+1. **登录状态** - Cookie 文件包含敏感信息，请勿上传到公开仓库
+2. **使用频率** - 请合理控制抓取频率，避免对平台造成压力
+3. **合规使用** - 请遵守各平台的使用条款和当地法律法规
+4. **隐私保护** - 抓取内容仅供个人使用，请勿用于商业用途
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 PR！
+
+## 📄 License
+
+[MIT](LICENSE) © JNHFlow21
+
+---
+
+⭐ **如果这个项目对你有帮助，请给个 Star！** ⭐
+
+#social-media #scraper #playwright #twitter #xiaohongshu #douyin #openclaw #automation #data-collection #ai-tools
