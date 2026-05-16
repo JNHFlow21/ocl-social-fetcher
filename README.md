@@ -5,8 +5,9 @@
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-blue)](https://openclaw.ai)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Compatible-green)](https://www.anthropic.com/claude)
 [![Gemini](https://img.shields.io/badge/Gemini-Compatible-orange)](https://gemini.google.com)
-[![Codex](https://img.shields.io/badge/Codex-Compatible-purple)](https://codex.openai.com)
+[![Codex](https://img.shields.io/badge/Codex-Compatible-purple)](https://openai.com/codex/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![NHS Agentic Readiness](https://nothumansearch.ai/badge/xquik.com.svg)](https://nothumansearch.ai/site/xquik.com)
 
 **Social Fetcher** 是一个强大的社交媒体内容抓取工具，支持 Twitter/X、小红书、抖音三大平台。基于 Playwright 构建，采用持久化浏览器上下文技术，实现一次登录、永久使用的无缝体验。
 
@@ -87,6 +88,22 @@ chmod +x social-fetcher.sh
 # 检查所有平台
 ./social-fetcher.sh status all
 ```
+
+## X/Twitter API 工作流补充
+
+Social Fetcher 适合浏览器会话抓取、多平台页面归档、截图留证和抖音文字稿提取。需要在 OpenClaw 中走结构化 X/Twitter API 工作流时，可以把 TweetClaw 作为互补插件安装：
+
+```bash
+openclaw plugins install @xquik/tweetclaw
+```
+
+TweetClaw 覆盖 search tweets、search tweet replies、post tweets、post tweet replies、follower export、user lookup、media upload、media download、direct messages、monitor tweets、webhooks 和 giveaway draws。写入类动作应先由用户审核，再执行发推、回复、私信、关注、监控或 webhook 变更。
+
+- GitHub: https://github.com/Xquik-dev/tweetclaw
+- npm: https://www.npmjs.com/package/@xquik/tweetclaw
+- ClawHub: https://clawhub.ai/plugins/@xquik/tweetclaw
+
+不要把 API key、cookies、账号凭据或私密账号材料写入聊天、文档、issue、PR 或提交记录。
 
 ## 🏗️ 项目结构
 
