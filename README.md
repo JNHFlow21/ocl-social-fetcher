@@ -38,7 +38,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/JNHFlow21/ocl-social-fetcher.git
+git clone https://github.com/risingjerry/ocl-social-fetcher.git
 cd ocl-social-fetcher
 
 # 安装 Playwright
@@ -203,7 +203,7 @@ python3 test_douyin_transcript.py -v
 
 ## 📄 License
 
-[MIT](LICENSE) © JNHFlow21
+[MIT](LICENSE) © risingjerry
 
 ---
 
